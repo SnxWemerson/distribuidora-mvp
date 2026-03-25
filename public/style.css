@@ -1,0 +1,645 @@
+/* =============================================================
+   ARQUIVO: public/style.css
+   FUNÇÃO: Estilização visual da landing page
+   RECEBE: Nada (é puramente visual)
+   ENVIA: Nada (afeta apenas a aparência)
+   =============================================================
+
+   CONEXÕES:
+     ← Importado por: index.html (<link rel="stylesheet">)
+
+   PALETA DE CORES:
+     Verde WhatsApp: #25D366 (botões principais)
+     Verde Escuro:   #128C7E (hover dos botões)
+     Urgência:       #FF4444 (barra de topo e destaques)
+     Texto:          #1a1a2e
+     Fundo hero:     #0a2540
+
+   ESTRATÉGIA DE UX:
+     - Botões grandes e verdes (associação com WhatsApp)
+     - Alto contraste no CTA principal
+     - Seções curtas e objetivas (mobile-first)
+   ============================================================= */
+
+/* --- RESET E BASE --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding não aumenta o tamanho do elemento */
+}
+
+:root {
+  /* Variáveis CSS: facilita manutenção (mude aqui, muda em todo lugar) */
+  --verde-whatsapp: #25D366;
+  --verde-escuro: #075E54;
+  --verde-hover: #128C7E;
+  --vermelho-urgencia: #FF4444;
+  --azul-escuro: #0a2540;
+  --texto-principal: #1a1a2e;
+  --texto-cinza: #666;
+  --branco: #ffffff;
+  --cinza-claro: #f8f9fa;
+  --sombra: 0 4px 20px rgba(0, 0, 0, 0.15);
+  --radius: 12px;
+  --transicao: all 0.3s ease;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--texto-principal);
+  line-height: 1.6;
+  overflow-x: hidden; /* evita scroll horizontal indesejado */
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =============================================================
+   BARRA DE URGÊNCIA
+   ============================================================= */
+.barra-urgencia {
+  background: var(--vermelho-urgencia);
+  color: white;
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  animation: pulsar 2s infinite;
+}
+
+@keyframes pulsar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+/* =============================================================
+   HEADER
+   ============================================================= */
+.header {
+  background: var(--azul-escuro);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 1.3rem;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+}
+
+.btn-header-whatsapp {
+  background: var(--verde-whatsapp);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transicao);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-header-whatsapp:hover {
+  background: var(--verde-hover);
+  transform: scale(1.05);
+}
+
+/* =============================================================
+   SEÇÃO HERO (principal)
+   ============================================================= */
+.hero {
+  background: linear-gradient(135deg, var(--azul-escuro) 0%, #1a3a5c 100%);
+  color: white;
+  padding: 80px 0;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 60px;
+  align-items: center;
+}
+
+.badge-credibilidade {
+  display: inline-block;
+  background: rgba(37, 211, 102, 0.2);
+  border: 1px solid var(--verde-whatsapp);
+  color: var(--verde-whatsapp);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.headline {
+  font-size: clamp(2rem, 5vw, 3.2rem); /* responsivo: muda com o tamanho da tela */
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.destaque {
+  color: var(--verde-whatsapp);
+  position: relative;
+}
+
+.subheadline {
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 30px;
+  max-width: 500px;
+}
+
+.lista-beneficios {
+  list-style: none;
+  margin-bottom: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lista-beneficios li {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.9);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* BOTÃO PRINCIPAL — o mais importante de todo o site! */
+.btn-whatsapp-principal {
+  background: var(--verde-whatsapp);
+  color: white;
+  border: none;
+  padding: 20px 40px;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transicao);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+  animation: pulsar-btn 2.5s infinite;
+}
+
+@keyframes pulsar-btn {
+  0%, 100% { box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4); }
+  50% { box-shadow: 0 8px 40px rgba(37, 211, 102, 0.7); }
+}
+
+.btn-whatsapp-principal:hover {
+  background: var(--verde-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
+}
+
+.btn-whatsapp-principal:active {
+  transform: translateY(0);
+}
+
+.microcopy {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+}
+
+/* Decoração do hero */
+.hero-imagem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-emoji {
+  font-size: 8rem;
+  animation: flutuar 3s ease-in-out infinite;
+  filter: drop-shadow(0 10px 30px rgba(37, 211, 102, 0.3));
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.hero-detalhe {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius);
+  padding: 16px 24px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.hero-detalhe p {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.hero-detalhe strong {
+  font-size: 1.5rem;
+  color: var(--verde-whatsapp);
+  display: block;
+}
+
+/* =============================================================
+   SEÇÃO NÚMEROS
+   ============================================================= */
+.numeros {
+  background: var(--verde-escuro);
+  padding: 50px 0;
+}
+
+.numeros-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.numero-item {
+  color: white;
+}
+
+.numero {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--verde-whatsapp);
+}
+
+.numero-label {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* =============================================================
+   SEÇÃO COMO FUNCIONA
+   ============================================================= */
+.como-funciona {
+  background: var(--cinza-claro);
+  padding: 80px 0;
+}
+
+.titulo-secao {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 50px;
+  color: var(--texto-principal);
+}
+
+.passos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.passo {
+  background: white;
+  border-radius: var(--radius);
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: var(--sombra);
+  transition: var(--transicao);
+}
+
+.passo:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.passo-numero {
+  width: 60px;
+  height: 60px;
+  background: var(--verde-whatsapp);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 auto 20px;
+}
+
+.passo h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--texto-principal);
+}
+
+.passo p {
+  color: var(--texto-cinza);
+  font-size: 0.95rem;
+}
+
+/* =============================================================
+   CTA FINAL
+   ============================================================= */
+.cta-final {
+  background: linear-gradient(135deg, var(--azul-escuro), #1a3a5c);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.cta-final h2 {
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.cta-final p {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 40px;
+}
+
+/* =============================================================
+   FOOTER
+   ============================================================= */
+.footer {
+  background: #0a0a0a;
+  color: rgba(255,255,255,0.6);
+  padding: 30px 0;
+  text-align: center;
+}
+
+.footer-sub {
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+/* =============================================================
+   BOTÃO FLUTUANTE DE WHATSAPP
+   Sempre visível no canto inferior direito
+   ============================================================= */
+.btn-flutuante-whatsapp {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 65px;
+  height: 65px;
+  background: var(--verde-whatsapp);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+  transition: var(--transicao);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulsar-btn 3s infinite;
+}
+
+.btn-flutuante-whatsapp:hover {
+  transform: scale(1.1);
+  background: var(--verde-hover);
+}
+
+/* =============================================================
+   MODAL DE CAPTURA
+   ============================================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0; /* equivale a top:0; right:0; bottom:0; left:0 */
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transicao);
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+/* Classe adicionada pelo script.js para mostrar o modal */
+.modal-overlay.ativo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  transform: scale(0.9);
+  transition: var(--transicao);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.modal-overlay.ativo .modal {
+  transform: scale(1);
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f0f0f0;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: var(--transicao);
+}
+
+.modal-fechar:hover {
+  background: #e0e0e0;
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.modal-icone {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: 1.6rem;
+  color: var(--texto-principal);
+  margin-bottom: 8px;
+}
+
+.modal-header p {
+  color: var(--texto-cinza);
+  line-height: 1.5;
+}
+
+/* Campos do formulário */
+.campo-grupo {
+  margin-bottom: 20px;
+}
+
+.campo-grupo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--texto-principal);
+  font-size: 0.95rem;
+}
+
+.campo-grupo input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: var(--transicao);
+  outline: none;
+  font-family: inherit;
+}
+
+.campo-grupo input:focus {
+  border-color: var(--verde-whatsapp);
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.15);
+}
+
+/* Mensagem de erro */
+.mensagem-erro {
+  background: #fff0f0;
+  border: 1px solid #ffcccc;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  color: var(--vermelho-urgencia);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+/* Botão de enviar do formulário */
+.btn-enviar {
+  width: 100%;
+  background: var(--verde-whatsapp);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transicao);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.btn-enviar:hover:not(:disabled) {
+  background: var(--verde-hover);
+  transform: translateY(-2px);
+}
+
+.btn-enviar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.privacidade {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--texto-cinza);
+}
+
+/* =============================================================
+   RESPONSIVIDADE — MOBILE FIRST
+   ============================================================= */
+@media (max-width: 768px) {
+  /* Hero: empilha em coluna */
+  .hero {
+    padding: 60px 0;
+    min-height: auto;
+  }
+
+  .hero .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-imagem {
+    order: -1; /* imagem vai para cima no mobile */
+  }
+
+  .hero-emoji {
+    font-size: 5rem;
+  }
+
+  .lista-beneficios {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .badge-credibilidade {
+    display: block;
+    text-align: center;
+  }
+
+  /* Números: 2 colunas no mobile */
+  .numeros-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Passos: 1 coluna no mobile */
+  .passos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Modal ocupa mais espaço */
+  .modal {
+    padding: 30px 20px;
+    margin: 0 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-whatsapp-principal {
+    padding: 16px 24px;
+    font-size: 1rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .numeros-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
